@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>simple calculator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="calculator">
+      <input type="text" />
+      <br />
+      <input id="preview-inp" type="text" />
+      <br />
+      <div class="button-calculator">
+        <div class="button icons">
+          <button class="btn">AC</button>
+          <button class="btn">DEL</button>
+          <button class="btn">%</button>
+          <button class="btn">/</button>
+        </div>
+
+        <div class="button icons">
+          <button class="btn">7</button>
+          <button class="btn">8</button>
+          <button class="btn">9</button>
+          <button class="btn">*</button>
+        </div>
+
+        <div class="button icons">
+          <button class="btn">4</button>
+          <button class="btn">5</button>
+          <button class="btn">6</button>
+          <button class="btn">-</button>
+        </div>
+
+        <div class="button icons">
+          <button class="btn">1</button>
+          <button class="btn">2</button>
+          <button class="btn">3</button>
+          <button class="btn">+</button>
+        </div>
+
+        <div class="button icons">
+          <button class="btn">00</button>
+          <button class="btn">0</button>
+          <button class="btn">.</button>
+          <button class="btn">=</button>
+        </div>
+      </div>
+    </div>
+    <script>
+      let buttons = document.querySelectorAll(".btn");
+      let inputs = document.querySelectorAll("input");
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          let value = btn.textContent;
+
+          // AC ko chlana hai....
+          if (value == "AC") {
+            inputs[0].value = "";
+          }
+          // DEL
+          else if (value == "DEL") {
+            inputs[0].value = inputs[0].value.substring(
+              0,
+              inputs[0].value.length - 1,
+            );
+          } else if (value == "=") {
+            inputs[1].value = eval(inputs[0].value);
+          } else {
+            console.log(value);
+
+            inputs[0].value += value;
+            inputs[1].value = eval(inputs[0].value);
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

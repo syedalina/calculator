@@ -1,0 +1,68 @@
+body {
+    background: #0e0d0d;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+button {
+    width: 60px;
+    height: 60px;
+    border-radius: 50px;
+    margin: 8px;
+    font-size: 20px;
+    background: lab(2.19% 0 0);
+    color: white;
+    border: none;
+    box-shadow: -1px -1px 4px;
+
+
+}
+
+input {
+    width: 95%;
+    height: 40px;
+    margin-top: 12px;
+    margin-bottom: 12px;
+    background-color: transparent;
+    border: none;
+
+    text-align: end;
+    color: aliceblue;
+    font-size: 36px;
+
+
+}
+
+
+
+button:nth-child(4n) {
+    color: green;
+}
+
+.icons:nth-child(1) button {
+
+    color: green;
+}
+
+.calculator {
+    width: 320px;
+    box-shadow: 0 0 40px #f0ecf04b;
+    padding: 24px;
+    background-color: hsl(0, 33%, 4%);
+    border-radius: 16px;
+    margin-top: 24px;
+    height: fit-content;
+
+}
+
+input {
+    border: none;
+    outline: none;
+
+}
+
+#preview-inp {
+    color: rgba(245, 222, 179, 0.455);
+}
